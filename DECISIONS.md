@@ -1,0 +1,1 @@
+1. Chose FastEmbed, which runs locally on the CPU and doesn't require paid requests like an API embedding model does. It also includes BM25 support and a reranker. Before production, I will compare it with an API-based embedding model on the same set of test questions.

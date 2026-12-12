@@ -1,7 +1,7 @@
 [project]
-name = "rag-api"
+name = "greek-labor-rag"
 version = "0.1.0"
-description = "Add your description here"
+description = "RAG system that answers questions about Greek labor rights from public Greek language documents, served through a FastAPI backend with JWT authentication."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

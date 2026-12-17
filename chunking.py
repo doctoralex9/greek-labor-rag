@@ -1,13 +1,24 @@
 from tokenizers import Tokenizer
-
-# we use Tokenizer class from hagging face tokenazires library and .from_pretrained method that creates tokenizer model 
-#, obviously from MiniLM 
+"""
+we use Tokenizer class from hagging face tokenazires library and .from_pretrained method that creates
+tokenizer model, obviously from MiniLM
+"""
 tokenizer = Tokenizer.from_pretrained("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
+
+"""tokenizer.json, comes configured when we downloaded from hagging face
+but for counting, we need it raw (without truncation, which is cutting long text(
+at 128 tokens))
+"""
 tokenizer.no_truncation()
+
+"""
+By default, model process several texts at once as a matrix and every row of a matrix must have the same size.  
+So, short texts get filled with a special filler token, [PAD], so to have all the same size. We turn it of, 
+so every short text keeps, its real length. 
+"""
 tokenizer.no_padding()
+print("truncation:", tokenizer.truncation, "| padding:", tokenizer.padding)
 
-
-tokenizer = Tokenizer.from_pretrained("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
 
 def fixed_size_chunks(text: str, chunk_size: int, overlap: int) -> list[str]:
     """Split text into chunks of chunk_size characters,
@@ -21,10 +32,10 @@ def fixed_size_chunks(text: str, chunk_size: int, overlap: int) -> list[str]:
 
     chunks = []
 
-    for start in range(0, text, chunk_size - overlap):
+    for start in range(0, len(text), chunk_size - overlap):
         chunk = text[ start : start + chunk_size ]
-        chunks = chunks.append(chunk)
-        if start + chunk_size >= len(chunk):
+        chunks.append(chunk)
+        if start + chunk_size >= len(text):
             break
     return chunks    
 

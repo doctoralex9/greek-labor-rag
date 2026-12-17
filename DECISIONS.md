@@ -18,3 +18,21 @@ Subheadings are whole lines in Aptos Bold 11pt with no icon.
 Decision: Ingestion works per block and outputs markdown: ## for sections (all text bold, and 14pt or with an icon), ### for subheadings, - for bullets, and one line per paragraph. This lets the recursive chunker split on the document's structure.
 
 Source: "Πρώτη δουλειά", University of the Aegean, May 2026.
+
+5. Fixed-size chunking (baseline)
+
+Method: I split first_job.md (6110 characters, 1681 tokens) into fixed-size character chunks with 20% overlap, and counted the tokens in each chunk with the model's own tokenizer.
+
+Findings:
+
+| Size (characters) | Chunks | Max tokens | Over 128 |
+|---|---|---|---|
+| 300 | 26 | 100 | 0 |
+| 400 | 19 | 127 | 0 |
+| 500 | 16 | 150 | 15 |
+| 800 | 10 | 233 | 9 |
+
+The tokenizer truncates at 128 tokens by default, so it must be turned off before counting. Otherwise no chunk ever appears to be over the limit.
+At size 300, 18 of the 26 chunks start in the middle of a word.
+
+Decision: Use 300 characters with 60 overlap as the baseline. 400 also fits, but only by one token, so another document could go over the limit. Next, I will compare it with recursive chunking, which splits on the document's structure.

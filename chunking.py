@@ -1,3 +1,14 @@
+from tokenizers import Tokenizer
+
+# we use Tokenizer class from hagging face tokenazires library and .from_pretrained method that creates tokenizer model 
+#, obviously from MiniLM 
+tokenizer = Tokenizer.from_pretrained("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
+tokenizer.no_truncation()
+tokenizer.no_padding()
+
+
+tokenizer = Tokenizer.from_pretrained("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
+
 def fixed_size_chunks(text: str, chunk_size: int, overlap: int) -> list[str]:
     """Split text into chunks of chunk_size characters,
     each starting (chunk_size - overlap) characters after the previous one."""
@@ -10,13 +21,27 @@ def fixed_size_chunks(text: str, chunk_size: int, overlap: int) -> list[str]:
 
     chunks = []
 
-    for start in range(0, len(text), chunk_size-overlap):
-        chunk = text[start : start + chunk_size]
-        chunks.append(chunk)
-        if start + chunk_size >= len(text): 
+    for start in range(0, text, chunk_size - overlap):
+        chunk = text[ start : start + chunk_size ]
+        chunks = chunks.append(chunk)
+        if start + chunk_size >= len(chunk):
             break
-    return chunks 
+    return chunks    
+
+
+def count_tokens(text: str) -> int:
+    return len(tokenizer.encode(text).ids)
 
 if __name__ == "__main__":
-    print(fixed_size_chunks("abcdefghij", chunk_size=4, overlap=1))
-    
+    with open("data/first_job.md", encoding="utf-8") as f:
+        text = f.read()
+
+    print(f"document: {len(text)} characters, {count_tokens(text)} tokens")
+    for size in [300, 500, 800]:
+        chunks = fixed_size_chunks(text, chunk_size=size, overlap=size // 5)
+        tokens = [count_tokens(c) for c in chunks]
+        over = sum(t > 128 for t in tokens)
+        print(f"size={size}: {len(chunks)} chunks, max {max(tokens)} tokens, {over} over 128")
+
+    print("\n--- example chunk (size=500) ---")
+    print(fixed_size_chunks(text, 500, 100)[3])

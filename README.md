@@ -64,9 +64,12 @@ The first run downloads the embedding model (about 220 MB).
 
 ```
 .
-├── data/            # source documents (PDF) and extracted text
-├── main.py          # retrieval entry point
-├── DECISIONS.md     # technical decisions, reasoning and measured results
+├── data/              # source documents (PDF) and extracted markdown
+├── ingest.py          # converts a PDF to structured markdown
+├── chunking.py        # fixed-size chunking and token counts
+├── test_chunking.py   # tests for the chunking functions
+├── main.py            # Step 1 demo: semantic search over sample sentences
+├── DECISIONS.md       # technical decisions, reasoning and measured results
 ├── pyproject.toml
 └── uv.lock
 ```

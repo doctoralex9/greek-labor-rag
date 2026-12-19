@@ -11,3 +11,6 @@ inspect.txt
 # Virtual environments
 .venv
 .env
+
+#files and foldiers
+inspect_pdf.py
